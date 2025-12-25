@@ -1,0 +1,63 @@
+api_keys:
+  newsapi: "PUT_YOUR_API_KEY"
+  openai: "PUT_YOUR_API_KEY"
+
+news:
+  sources:
+    - "bloomberg"
+    - "reuters"
+    - "financial-times"
+    - "wall-street-journal"
+  update_interval: 3600
+  max_articles: 100
+  fallback_sources: true
+
+market:
+  symbols:
+    - "AAPL"
+    - "MSFT"
+    - "GOOGL"
+    - "AMZN"
+    - "META"
+  # interval: "1d"
+  # period: "1y"
+  interval: "5m"
+  period: "5d"
+
+
+  data_validation: true
+
+llm:
+  model: "gpt-4o-mini"
+  temperature: 0.3
+  max_tokens: 300
+
+models:
+  sentiment:
+    threshold: 0.6
+    batch_size: 32
+
+  prediction:
+    lookback_days: 30
+    prediction_days: 7
+    confidence_threshold: 0.8
+    train_test_split: 0.8
+
+    data_cleaning:
+      handle_nan: "drop"
+      fill_method: "ffill"
+
+evaluation_metrics:
+  - "mae"
+  - "mse"
+  - "rmse"
+  - "r2_score"
+
+app:
+  debug: true
+  port: 8501
+  theme: "light"
+
+error_handling:
+  show_detailed_errors: true
+  log_level: "INFO"
